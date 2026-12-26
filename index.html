@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>MAYDAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="splash"><div class="scan"></div><div class="sw"><div class="t">MAYDAY</div><div class="s">DEFENCE FLIGHT OPERATIONS · BASED ON REAL EVENTS</div><div class="bar"><i></i></div><div class="r" id="spR">Loading the world…</div></div></div>
+<canvas id="gl"></canvas><canvas id="hud"></canvas>
+
+<section id="menu" class="screen on"><div class="wrap">
+  <header class="brand"><div><p class="kicker">Defence flight operations · based on real events</p><h1>MAYDAY</h1>
+  <p>Pick a real mission. Your lead aerospace engineer matches a real aircraft and its ammunition to it. Watch the demo, then fly it yourself. New to it? Start with <b>Weapons training</b>.</p></div>
+  <button class="howBtn" style="background:rgba(0,0,0,.5)">How to play</button></header>
+  <div><div id="missions" class="mgrid"></div><p class="foot">Places are real but distances are compressed for play · keyboard recommended · touch controls appear on phones and tablets</p></div>
+</div></section>
+
+<section id="bay" class="screen">
+  <aside class="panel">
+    <div class="toprow"><button id="bayBack">← Missions</button><button class="howBtn">How to play</button></div>
+    <p class="kicker" id="bayKick"></p>
+    <h2 id="bayType"></h2>
+    <p class="hist" id="bayHist"></p>
+    <div class="eng"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13241c" stroke="#7dffb0" stroke-opacity=".5"/><path d="M11 21a9 9 0 0 1 18 0" fill="none" stroke="#7dffb0" stroke-width="2.4"/><circle cx="20" cy="20" r="6" fill="#cfe9dc"/><rect x="8.5" y="19" width="4" height="8" rx="2" fill="#ff6a1a"/><rect x="27.5" y="19" width="4" height="8" rx="2" fill="#ff6a1a"/><path d="M11 36c2-5 6-7 9-7s7 2 9 7" fill="#cfe9dc"/></svg>
+      <div><b>Lead aerospace engineer</b><p id="engSay"></p></div></div>
+    <div id="acTabs" class="tabs"></div>
+    <div class="acHead"><h3 id="acName"></h3><span id="acRole"></span></div>
+    <ul class="feat" id="acFeat"></ul>
+    <div class="fit"><div class="fitNum" id="fitNum"></div><div style="flex:1"><div class="meter"><i id="fitBar"></i></div><p id="fitNote"></p></div></div>
+    <h4>Ammunition and stores</h4>
+    <div class="loads" id="loads"></div>
+    <h4>Your mission, step by step</h4>
+    <ol class="steps" id="bSteps"></ol>
+    <p class="note" id="bKeys"></p>
+    <h4>Performance</h4>
+    <div class="bars" id="acBars"></div>
+    <table><tbody id="acSpecs"></tbody></table>
+    <p class="note">Public, approximate figures. In-game handling and distances are simplified for play.</p>
+    <span class="kicker" style="color:var(--dim)">Conditions</span>
+    <div id="envTabs" class="seg"></div>
+    <button class="cta" id="launch">Launch · watch the demo, then fly</button>
+  </aside>
+  <div class="hint">Drag to turn the aircraft</div>
+</section>
+
+<section id="demo" class="screen"><div class="lb t"></div><div class="lb b"></div>
+  <div class="dcap"><p class="kicker" id="dmK"></p><p id="dmCap"></p><div class="meter"><i id="dmProg" style="transition:none"></i></div></div>
+  <button id="skip">Skip demo ▸</button></section>
+
+<section id="flight" class="screen">
+  <div id="radio"></div>
+  <div id="objs"></div>
+  <div id="toast"></div>
+  <div id="coach"></div>
+  <div id="score">SCORE <b>0</b></div><div id="pts"></div>
+  <div id="help">W/S pitch · A/D roll · Q/E rudder · Shift/Ctrl throttle · <b>Space</b> or Enter fire/drop · 1–4/Tab weapon · X flares · K weapon coach · Z autopilot · H head to target · G gear · V flaps · Y master arm · C view · P pause</div>
+  <button id="pauseBtn" aria-label="Pause">Pause</button>
+  <div id="touch"><div id="stick"><i id="knob"></i></div>
+    <div id="tb"><button data-t="up">Throttle +</button><button data-t="dn">Throttle −</button><button data-t="wpn">Weapon</button><button data-t="flr">Flares</button><button data-t="cam">View</button><button data-t="pause">Pause</button><button class="fire" data-t="fire">Fire / drop / signal</button></div></div>
+</section>
+
+<section id="pause" class="screen overlay"><div class="card"><h2>Paused</h2>
+  <div class="row"><button class="cta" id="resume">Resume</button><button class="howBtn">How to play</button><button id="abort">Abort to engineering bay</button><button id="muteBtn">Sound on</button></div>
+</div></section>
+
+<section id="debrief" class="screen overlay"><div class="card">
+  <p class="kicker" id="dbCode"></p><h2 id="dbTitle"></h2><p id="dbReason" style="margin:0;color:var(--dim)"></p>
+  <div class="stats" id="dbStats"></div>
+  <p class="real" id="dbReal"></p>
+  <div class="row"><button class="cta" id="dbRetry">Fly again</button><button id="dbBay">Change aircraft or ammo</button><button id="dbMenu">New mission</button></div>
+</div></section>
+
+<section id="howto" class="screen overlay"><div class="card wide">
+  <h2>How to play</h2>
+  <div class="htg">
+    <div><h3>1 · The flow</h3><ol>
+      <li><b>Pick a mission.</b> Each one is based on a real event at a real place.</li>
+      <li><b>Engineering bay.</b> The engineer recommends an aircraft and a loadout (ammunition and stores). You can choose differently; the fit score shows the cost.</li>
+      <li><b>Demo.</b> A 16-second film shows the area, your aircraft, how to do the task and the cockpit. Skip with <kbd>Enter</kbd>.</li>
+      <li><b>Fly.</b> Follow the objectives at top right. The amber <b>Next</b> line always says what to do now.</li>
+      <li><b>Debrief.</b> Score, time and what really happened in history.</li></ol></div>
+    <div><h3>2 · Flying</h3><ul>
+      <li><kbd>S</kbd> / <kbd>↓</kbd> pull the nose up · <kbd>W</kbd> / <kbd>↑</kbd> push it down</li>
+      <li><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> roll (bank) left and right. To turn: roll, then pull up with <kbd>S</kbd>.</li>
+      <li><kbd>Q</kbd> <kbd>E</kbd> rudder for small heading corrections</li>
+      <li><kbd>Shift</kbd> / <kbd>R</kbd> more throttle · <kbd>Ctrl</kbd> / <kbd>F</kbd> less</li>
+      <li><kbd>C</kbd> cockpit or chase camera · drag the screen to look around</li>
+      <li><kbd>P</kbd> or <kbd>Esc</kbd> pause · <kbd>M</kbd> sound</li></ul></div>
+    <div><h3>3 · Weapons and stores</h3><ul>
+      <li><kbd>1</kbd>–<kbd>4</kbd> or <kbd>Tab</kbd> select a weapon. The selection shows at the bottom of the HUD.</li>
+      <li><b>Missiles:</b> keep the target in front until the box turns red and says LOCK, then <kbd>Space</kbd>. Heat-seekers lock fast and off the nose; radar missiles reach further.</li>
+      <li><b>Guns:</b> hold <kbd>Space</kbd>; aim the circle at the target (under 1.2 km).</li>
+      <li><b>Bombs and drops:</b> put the yellow impact cue on the target and press <kbd>Space</kbd>. Guided bombs steer themselves; unguided ones scatter more the higher you are.</li>
+      <li><kbd>X</kbd> flares: decoy a heat-seeking missile. Use them when MISSILE LAUNCH flashes, and turn hard.</li></ul></div>
+    <div><h3>4 · Reading the HUD</h3><ul>
+      <li>Left box: speed in knots, Mach and g. Right box: altitude in feet, and height above ground (R).</li>
+      <li>Top tape: compass heading. Centre W: where your nose points.</li>
+      <li>Diamond: objective. Red triangle: threat. Arrows at the edge point to things off-screen.</li>
+      <li>Warnings: PULL UP (ground), STALL (too slow: add throttle, lower the nose), LOW FUEL, CEILING.</li>
+      <li>Cockpit screens: moving map, attitude ball, systems and stores.</li></ul></div>
+    <div><h3>5 · The working cockpit</h3><ul>
+      <li>Every button on the panel works: <b>click it</b>, or use its key.</li>
+      <li><b>AP</b> <kbd>Z</kbd> autopilot holds your altitude and heading. Move the stick to take back control.</li>
+      <li><b>HDG</b> <kbd>H</kbd> points the autopilot at the current objective. <b>ALT</b> holds the current height.</li>
+      <li><b>FLAP</b> <kbd>V</kbd> lets you fly slower (for drops) · <b>GEAR</b> <kbd>G</kbd> landing gear, adds drag.</li>
+      <li><b>ARM</b> <kbd>Y</kbd> master arm: weapons only fire when it is lit · <b>LT</b> <kbd>L</kbd> navigation lights.</li>
+      <li><b>PAGE</b> <kbd>N</kbd> changes the multifunction screen: map, systems, stores, engines · <b>RNG</b> <kbd>B</kbd> map range.</li></ul></div>
+    <div><h3>6 · Reading the glass screens</h3><ul>
+      <li><b>PFD</b> (flight display): blue sky and brown ground, speed tape on the left, altitude tape on the right, compass at the bottom with a magenta pointer to your objective.</li>
+      <li><b>Map</b>: the terrain below you, heading-up, with a magenta line to the objective.</li>
+      <li><b>Stores</b>: every weapon, how many are left and which one is selected.</li></ul></div>
+  </div>
+  <div class="wide2" style="margin-top:22px"><h3>7 · How to use interceptor missiles, guns and bombs</h3>
+   <p style="margin:0 0 10px;color:var(--dim)">The <b>Weapon coach</b> box on the left of the screen in flight ticks off each step live (press <kbd>K</kbd> to hide it). The <b>Weapons training</b> mission walks you through all of them.</p>
+   <div class="wsteps">
+    <div><b>Interceptor missiles (AIM-9X, AIM-120, Meteor, MICA…)</b>
+     <svg viewBox="0 0 320 120" aria-hidden="true"><g fill="none" stroke="#7dffb0" stroke-width="2"><path d="M140 60h-14l-6 8-6-8h-14M180 60h14l6 8 6-8h14" transform="translate(-0 0)"/><rect x="58" y="24" width="44" height="44" stroke="#7dffb0"/><rect x="238" y="30" width="38" height="38" stroke="#ff5a4a"/></g><path d="M80 36l10 16H70z" fill="none" stroke="#ff5a4a" stroke-width="2"/><path d="M257 40l9 15h-18z" fill="none" stroke="#ff5a4a" stroke-width="2"/><text x="80" y="86" fill="#7dffb0" font-size="12" text-anchor="middle" font-family="monospace">LOCKING</text><text x="257" y="86" fill="#ff5a4a" font-size="12" text-anchor="middle" font-family="monospace">LOCK → SPACE</text><text x="160" y="110" fill="#9fb0a8" font-size="11" text-anchor="middle" font-family="monospace">turn until the target sits near the centre W</text></svg>
+     <ol><li>Select a missile: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>Tab</kbd> (shown under the HUD).</li><li>Master arm must be lit: <kbd>Y</kbd> or the ARM button.</li><li>Fly toward the red triangle until it is <b>inside the range</b> shown in the coach.</li><li>Turn so it sits near the centre <b>W</b>: a green LOCKING box appears.</li><li>Wait until the box turns <b>red and says LOCK</b> (½ to 1 second).</li><li>Press <kbd>Space</kbd> once. Heat-seekers and AIM-120 then guide themselves. AIM-7 and Super 530 need you to <b>keep the lock</b> until they hit.</li></ol></div>
+    <div><b>Bombs (laser, GPS and unguided)</b>
+     <svg viewBox="0 0 320 120" aria-hidden="true"><path d="M0 92h320" stroke="#5b6b62" stroke-width="2"/><path d="M230 82l9 15h-18z" fill="none" stroke="#ff5a4a" stroke-width="2"/><g stroke="#ffcf7a" stroke-width="2" fill="none"><circle cx="120" cy="88" r="10"/><path d="M104 88h32M120 72v32"/><circle cx="222" cy="88" r="10" stroke-dasharray="3 3"/></g><path d="M134 80q40-14 76 0" stroke="#ffcf7a" fill="none" stroke-dasharray="4 4"/><path d="M206 78l8 2-6 6" stroke="#ffcf7a" fill="none"/><text x="120" y="60" fill="#ffcf7a" font-size="12" text-anchor="middle" font-family="monospace">impact cue</text><text x="160" y="22" fill="#9fb0a8" font-size="11" text-anchor="middle" font-family="monospace">fly straight at the target: the cue slides onto it</text><text x="160" y="38" fill="#ffcf7a" font-size="11" text-anchor="middle" font-family="monospace">cue on target → SPACE</text></svg>
+     <ol><li>Select the bombs: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>Tab</kbd>. Master arm on.</li><li>Fly <b>straight and level toward</b> the red target. A yellow <b>impact cue</b> (circle with a cross) appears on the ground ahead.</li><li>The cue shows exactly where the bomb would land now. As you fly on, it slides toward the target.</li><li><b>Laser (Paveway) and GPS (JDAM, Hammer)</b>: press <kbd>Space</kbd> when the cue is within about 1 km of the target (the coach says PRESS SPACE NOW). The bomb steers itself.</li><li><b>Unguided (Mk 82, 250 kg)</b>: release only with the cue right on the target, and from lower down: they scatter more from high up.</li><li>Keep flying. A bomb takes 10 to 30 seconds to fall.</li></ol></div>
+    <div><b>Guns</b><ol><li>Select the gun (for example M61 Vulcan). Master arm on.</li><li>Get within 1.2 km, behind or in front of the target.</li><li>Put the small gun circle on it and <b>hold</b> <kbd>Space</kbd> in short bursts.</li></ol></div>
+    <div class="wide2"><b>Relief drops: how to drop food (Kerala floods, also the Golden Globe rescue)</b>
+     <svg viewBox="0 0 640 110" aria-hidden="true"><rect y="80" width="640" height="30" fill="#6b5634"/><g fill="#e8e0d0"><rect x="440" y="62" width="16" height="18"/><rect x="462" y="66" width="14" height="14"/><rect x="484" y="60" width="18" height="20"/></g><g fill="#a8442a"><path d="M436 62l12-8 12 8zM458 66l11-7 11 7zM480 60l13-8 13 8z"/></g><ellipse cx="470" cy="80" rx="60" ry="6" fill="none" stroke="#ff6a1a" stroke-width="2"/><path d="M60 30h70l10-6h20l-6 8 6 8h-20l-10-6H60z" fill="#8a9a88"/><path d="M170 34q140 0 200 30" fill="none" stroke="#ffcf7a" stroke-dasharray="5 5" stroke-width="2"/><g stroke="#ffcf7a" stroke-width="2" fill="none"><circle cx="470" cy="76" r="9"/><path d="M456 76h28M470 62v28"/></g><path d="M300 40q10-14 20 0z" fill="#f2f2f2"/><path d="M302 40l8 12 8-12" stroke="#ddd" fill="none"/><rect x="305" y="51" width="10" height="7" fill="#c8b27a"/><text x="95" y="20" fill="#9fb0a8" font-size="12" font-family="monospace">under 330 kt, 150–300 m up</text><text x="470" y="105" fill="#ffcf7a" font-size="12" text-anchor="middle" font-family="monospace">cross on roofs → SPACE</text></svg>
+     <ol><li><b>Find the village</b>: orange diamond on the HUD, orange ring on the water. <kbd>H</kbd> points the autopilot at it.</li><li><b>Slow down</b>: <kbd>Ctrl</kbd> or <kbd>F</kbd> to reduce throttle until speed is under <b>330 kt</b> (170 m/s). Press <kbd>V</kbd> for flaps so you can fly slow safely. Faster than that and the parachute tears.</li><li><b>Get low</b>: <kbd>W</kbd> to descend to about <b>150–300 m</b> above the water (R on the HUD shows height above ground in feet). Lower drops drift less in the wind.</li><li><b>Ramp</b>: in the C-130J the rear ramp opens on its own within 5 km (RAMP OPEN). The <b>Relief bundle</b> is already selected.</li><li><b>Line up</b>: fly straight at the ring. The yellow cross shows where the bundle would land right now; it slides forward as you fly.</li><li><b>Drop</b>: press <kbd>Space</kbd> when the cross is on the rooftops (the coach says PRESS SPACE NOW). It must land within <b>220 m</b>.</li><li>Missed? You carry six bundles: turn around (<kbd>A</kbd>/<kbd>D</kbd> then <kbd>S</kbd>) and try again.</li></ol></div>
+    <div><b>Flares and supply drops</b><ol><li><b>Flares</b>: when MISSILE LAUNCH flashes, press <kbd>X</kbd> and turn hard. They may decoy a heat-seeking missile.</li><li><b>Drops (SAR kit, bundles)</b>: slow under 170 m/s, get below about 300 m, put the impact cue on the target, press <kbd>Space</kbd>. The C-130J ramp opens by itself within 5 km.</li></ol></div>
+   </div></div>
+  <div class="row"><button class="cta" id="howClose">Got it</button></div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/models.js"></script>
+<script src="js/game.js"></script>
+</body></html>
