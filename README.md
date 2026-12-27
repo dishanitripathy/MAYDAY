@@ -108,5 +108,5 @@ docs/                 screenshots
 ```
 
 ## Credits
-Made for the HUKU AI+ Bootcamp final presentation. Built with Three.js and Blender.
+ Built with Three.js and Blender.
 Aircraft data and mission histories are simplified for play. Real figures are approximate.
